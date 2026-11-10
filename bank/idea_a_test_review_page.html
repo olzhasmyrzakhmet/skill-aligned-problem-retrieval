@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Идея А — проверка итоговых пар</title>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--ink:#1d2125;--mute:#646b73;--line:#d9dbd7;--acc:#1e5fa8}
+@media(prefers-color-scheme:dark){:root{--bg:#15181b;--card:#1f2327;--ink:#e8eaec;--mute:#a3aab1;--line:#373c42;--acc:#7fb4ec}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.main{max-width:1180px;margin:0 auto;padding:16px}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.rule,.side,.ctl{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:14px}summary{font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.side{min-width:0}.side h2{font-size:16px;margin:0 0 6px}.meta,.muted{color:var(--mute);font-size:14px}.side img{max-width:100%;display:block;background:white;border:1px solid var(--line);border-radius:4px;margin:6px 0 12px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row>.label{min-width:140px;color:var(--mute);font-size:14px}
+.opt,.nav{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:6px;min-height:42px}.opt.on,.prim{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.opt kbd{font:12px ui-monospace,monospace;margin-right:5px}.ctl{margin-top:0}textarea,input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}textarea{width:100%;min-height:70px}input{max-width:100%;width:310px}
+nav{display:flex;gap:8px;justify-content:space-between;margin:14px 0}table{border-collapse:collapse;font-size:14px;margin:8px 0}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+#notice{min-height:24px;overflow-wrap:anywhere}.hash{font:12px ui-monospace,monospace;overflow-wrap:anywhere}details.sources{margin-top:14px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<header><b>Идея А · итоговая проверка</b><span id="progress" class="muted"></span><span style="flex:1"></span><button class="nav prim" id="download">Скачать введённые ответы</button></header>
+<main class="main">
+<div class="ctl"><label for="reviewer">Имя проверяющего (обязательно)</label><div class="row"><input id="reviewer" autocomplete="name" placeholder="Ваше настоящее имя" required></div>
+<p class="muted">Вносите только собственные решения. Ответы сохраняются в этом браузере для данного набора. Экспорт содержит только заполненные пары; «Разбор» остаётся незавершённым.</p>
+<p id="notice" role="status" aria-live="polite"></p></div>
+<details class="rule" open><summary>Правило Идеи А</summary>
+<p>Учитель только что объяснил тему <b>задачи A</b> и ищет задачи на дом или на закрепление в конце урока. Ученик знает всё до семестра задачи A включительно. Вопрос: <b>подходит ли задача B после задачи A</b>? Только в этом направлении.</p>
+<p><b>Задача B закрепляет то же центральное умение. Дополнительные действия — уже освоенный фон; они не становятся новым существенным умением.</b> Общего сюжета, похожей формулы или случайного шага недостаточно.</p>
+<table><tr><th>Вердикт</th><th>Смысл</th></tr>
+<tr><td>Точно</td><td>То же центральное умение; прямое закрепление, даже если сложность или число шагов отличаются.</td></tr>
+<tr><td>Допустимо</td><td>Подходит, но близость ниже: то же понятие темы, другое его свойство или другое вычисление.</td></tr>
+<tr><td>Нет</td><td>Другое намерение, тема или центральное умение; общий лишь сюжет, вид формулы или случайный шаг.</td></tr>
+<tr><td>Разбор</td><td>Условие отсутствует или обрезано так, что нельзя понять вопрос задачи. Укажите причину. Сложность решения или пограничное сходство сами по себе не причина для «Разбора».</td></tr></table>
+<p>Та же задача с теми же числами в другой книге — «Нет». Изменение только чисел не означает «Нет»: оцените по умению и укажите «Числовая копия».</p>
+<p><b>Вид связи для положительного ответа выбирается отдельно:</b> «Числовая копия» — тот же план, изменены числа или несущественные слова; «Другой сюжет» — тот же план в другом контексте; «Другое применение» — тот же принцип, другое применение или приём.</p>
+<p class="muted">Показаны имеющиеся изображения, текущий текст и описание рисунка. Они не являются решением. <span id="translation-info">Проверенный русский перевод к этому пакету не приложен.</span> Клавиши 1–4 — вердикт, ←/→ — переход.</p>
+</details>
+<div id="card"></div>
+<nav><button class="nav" id="prev">← Назад</button><button class="nav" id="unfinished">К незавершённой</button><button class="nav prim" id="next">Дальше →</button></nav>
+<details class="sources"><summary>Привязка набора</summary><p class="muted">При импорте проверяются состав пар и неизменность исходных материалов.</p><div id="binding" class="hash"></div></details>
+</main>
+<script id="review-data" type="application/json">__BUNDLE__</script>
+<script id="export-logic">
+function translationNotice(translation){
+  if(!translation) return "Проверенный русский перевод к этому пакету не приложен.";
+  const kind=translation.kind==="machine"?"Машинный перевод":"Перевод человеком (по заявлению поставщика)";
+  return `${kind}. Переводчик: ${translation.name}. Происхождение: ${translation.provenance}. Привязка к источникам не подтверждает точность перевода.`;
+}
+function storageKey(bundle){return "idea_a_test_human_"+bundle.manifest_sha256;}
+function restoreReview(bundle,saved){
+  const empty={answers:{},reviewer:"",index:0};
+  if(!saved || saved.page_manifest_sha256!==bundle.page_manifest_sha256) return empty;
+  const answers={};
+  for(const p of bundle.pairs){
+    const a=saved.answers && saved.answers[p.pid];
+    if(a && typeof a==="object" && !Array.isArray(a)) answers[p.pid]=a;
+  }
+  return {answers,reviewer:typeof saved.reviewer==="string"?saved.reviewer:"",
+    index:Number.isInteger(saved.index)?Math.max(0,Math.min(bundle.pairs.length-1,saved.index)):0};
+}
+function validAnswer(a){
+  return !!a && ["exact","ok","no","review"].includes(a.verdict) &&
+    (!["exact","ok"].includes(a.verdict) || ["copy","story","apply"].includes(a.relation));
+}
+function exportAnswers(bundle,state,reviewer){
+  if(typeof reviewer!=="string" || !reviewer.trim()) throw new Error("Укажите имя реального проверяющего.");
+  const answers=[];
+  for(const p of bundle.pairs){
+    const a=state[p.pid];
+    if(!validAnswer(a)) continue;
+    const row={qid:p.qid,cid:p.cid,verdict:a.verdict,relation:["exact","ok"].includes(a.verdict)?a.relation:"none"};
+    if(typeof a.comment==="string" && a.comment.trim()) row.comment=a.comment;
+    answers.push(row);
+  }
+  if(!answers.length) throw new Error("Нет заполненных ответов. Положительный ответ требует выбора вида связи.");
+  return {schema:"idea_a_test_human_v1",source:"user",reviewer:reviewer.trim(),manifest_sha256:bundle.manifest_sha256,
+    page_manifest_sha256:bundle.page_manifest_sha256,answers};
+}
+</script>
+<script>
+"use strict";
+const BUNDLE=JSON.parse(document.getElementById("review-data").textContent),DATA=BUNDLE.pairs;
+document.getElementById("translation-info").textContent=translationNotice(BUNDLE.translation);
+const KEY=storageKey(BUNDLE);
+const V=[["exact","Точно"],["ok","Допустимо"],["no","Нет"],["review","Разбор"]];
+const R=[["copy","Числовая копия"],["story","Другой сюжет"],["apply","Другое применение"]];
+let answers={},index=0;
+const reviewer=document.getElementById("reviewer"),notice=document.getElementById("notice");
+try{
+  const saved=restoreReview(BUNDLE,JSON.parse(localStorage.getItem(KEY)||"null"));
+  answers=saved.answers;reviewer.value=saved.reviewer;index=saved.index;
+}catch(e){notice.textContent="Не удалось загрузить локальное сохранение. Страница открыта без ответов.";}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({page_manifest_sha256:BUNDLE.page_manifest_sha256,answers,reviewer:reviewer.value,index}));}
+  catch(e){notice.textContent="Браузер не сохранил ответы локально. Скачайте введённые ответы до закрытия страницы.";}
+  progress();
+}
+function progress(){
+  const filled=DATA.filter(p=>validAnswer(answers[p.pid])),resolved=filled.filter(p=>answers[p.pid].verdict!=="review");
+  document.getElementById("progress").textContent=`Пара ${index+1} из ${DATA.length} · заполнено ${filled.length} · завершено ${resolved.length}`;
+}
+function esc(value){const e=document.createElement("span");e.textContent=value;return e.innerHTML;}
+function side(title,s){
+  const images=s.images.map((image,k)=>{
+    const body=`<div class="muted">${esc(image.label)}</div><img alt="${esc(image.label)} задачи" src="${image.src}">`;
+    return k?`<details><summary>Исходное изображение</summary>${body}</details>`:body;
+  }).join("") || '<p class="muted">Изображение отсутствует.</p>';
+  return `<section class="side"><h2>${title}</h2><div class="meta">${esc(s.semester)} · ${esc(s.unit)}</div>${images}
+    ${s.ru_condition?`<p class="muted">Русский перевод условия</p><div class="text">${esc(s.ru_condition)}</div>`:""}
+    <p class="muted">Текущий текст условия</p><div class="text">${esc(s.text||"Текст отсутствует.")}</div>
+    ${s.figure?`<p class="muted">Описание рисунка</p><div class="text">${esc(s.figure)}</div>`:""}
+    ${s.original_text && s.original_text!==s.text?`<details><summary>Исходный OCR-текст</summary><div class="text">${esc(s.original_text)}</div></details>`:""}</section>`;
+}
+function options(values,field,current,keys){return values.map((o,k)=>`<button class="opt ${current===o[0]?"on":""}" aria-pressed="${current===o[0]}" data-field="${field}" data-value="${o[0]}">${keys?`<kbd>${k+1}</kbd>`:""}${o[1]}</button>`).join("");}
+function render(){
+  const p=DATA[index],a=answers[p.pid]||{},yes=["exact","ok"].includes(a.verdict);
+  document.getElementById("card").innerHTML=`<div class="grid">${side("Задача A: решена на уроке",p.q)}${side("Задача B: кандидат на дом",p.c)}</div>
+    <section class="ctl"><div class="row"><span class="label">Вердикт · ${esc(p.pid)}</span>${options(V,"verdict",a.verdict,true)}</div>
+    ${yes?`<div class="row"><span class="label">Вид связи (обязательно)</span>${options(R,"relation",a.relation,false)}</div>${!a.relation?'<p class="muted">Выберите вид связи, чтобы этот ответ вошёл в экспорт.</p>':""}`:""}
+    <label for="comment">Комментарий (необязательно)</label><textarea id="comment" placeholder="Какое умение; почему такой вердикт; что отсутствует">${esc(a.comment||"")}</textarea>
+    <div class="row"><button class="nav" id="clear">Убрать ответ этой пары</button></div></section>`;
+  document.querySelectorAll(".opt").forEach(button=>button.onclick=()=>setAnswer(button.dataset.field,button.dataset.value));
+  document.getElementById("comment").oninput=e=>{(answers[p.pid]=answers[p.pid]||{}).comment=e.target.value;save();};
+  document.getElementById("clear").onclick=()=>{delete answers[p.pid];save();render();};
+  document.getElementById("prev").disabled=index===0;document.getElementById("next").disabled=index===DATA.length-1;
+  progress();
+}
+function setAnswer(field,value){
+  const a=answers[DATA[index].pid]=answers[DATA[index].pid]||{};a[field]=value;
+  if(field==="verdict" && !["exact","ok"].includes(value)) delete a.relation;
+  save();render();
+}
+function go(delta){index=Math.max(0,Math.min(DATA.length-1,index+delta));save();render();}
+reviewer.oninput=save;
+document.getElementById("prev").onclick=()=>go(-1);document.getElementById("next").onclick=()=>go(1);
+document.getElementById("unfinished").onclick=()=>{
+  const next=DATA.findIndex(p=>!validAnswer(answers[p.pid]) || answers[p.pid].verdict==="review");
+  if(next>=0){index=next;save();render();}else notice.textContent="Все пары имеют завершённый ответ.";
+};
+document.addEventListener("keydown",e=>{
+  if(["INPUT","TEXTAREA","SELECT","BUTTON"].includes(e.target.tagName) || e.target.isContentEditable || e.ctrlKey || e.altKey || e.metaKey) return;
+  if(["1","2","3","4"].includes(e.key)) setAnswer("verdict",V[Number(e.key)-1][0]);
+  if(e.key==="ArrowRight") go(1);if(e.key==="ArrowLeft") go(-1);
+});
+document.getElementById("download").onclick=()=>{
+  try{
+    const output=exportAnswers(BUNDLE,answers,reviewer.value);
+    const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:"application/json"}));
+    const link=document.createElement("a");link.href=url;link.download="idea_a_test_human_"+BUNDLE.manifest_sha256.slice(0,12)+".json";
+    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    notice.textContent=`Экспортировано ${output.answers.length} из ${DATA.length} пар. Без ответа и без обязательного вида связи пары не включены. «Разбор» остаётся незавершённым.`;
+  }catch(e){notice.textContent=e.message;}
+};
+document.getElementById("binding").textContent="Manifest: "+BUNDLE.manifest_sha256+" · Страница: "+BUNDLE.page_manifest_sha256;
+render();
+</script></body></html>

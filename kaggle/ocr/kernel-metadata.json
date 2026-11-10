@@ -1,0 +1,13 @@
+{
+ "id": "KAGGLE_USER/spr-ocr",
+ "title": "spr-ocr",
+ "code_file": "kernel.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "KAGGLE_USER/spr-ocr-in"
+ ]
+}

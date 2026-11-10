@@ -1,0 +1,22 @@
+{
+  "status": "prepared_not_launched",
+  "real_training_launched": false,
+  "pairs": 16,
+  "triplets": 12,
+  "label_connected_components": 4,
+  "exclusion_counts": {},
+  "negative_buckets": {
+    "cross_topic_shared_tool": 4,
+    "same_surface_different_calculation": 4,
+    "same_topic_different_central_skill": 4
+  },
+  "missing_negative_buckets_by_split": {
+    "train": [],
+    "dev": []
+  },
+  "split_pairs": {
+    "train": 12,
+    "dev": 4
+  },
+  "numeric_copy_positives": 4
+}

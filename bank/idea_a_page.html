@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Разметка: Идея А</title>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--ink:#1d2125;--mute:#646b73;--line:#d9dbd7;--acc:#1e5fa8;--yes:#17693b;--ok:#6b6a12;--no:#a22c2c;--rev:#6a4a9c}
+@media (prefers-color-scheme:dark){:root{--bg:#15181b;--card:#1f2327;--ink:#e8eaec;--mute:#a3aab1;--line:#373c42;--acc:#7fb4ec;--yes:#62c98c;--ok:#d3d066;--no:#ec8a8a;--rev:#b79be8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}#prog{color:var(--mute)}button{font:inherit;cursor:pointer}
+.main{max-width:1180px;margin:0 auto;padding:16px}
+details.rule{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:16px}details.rule summary{font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.side{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.side h3{margin:0 0 6px;font-size:15px}.meta{color:var(--mute);font-size:13px;margin-bottom:8px}
+.side img{max-width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:10px}.ru{white-space:pre-wrap;overflow-wrap:anywhere}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.row>span.l{min-width:130px;color:var(--mute);font-size:14px}
+.opt{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 12px;border-radius:6px;min-height:40px}.opt kbd{font:12px ui-monospace,monospace;color:var(--mute);margin-right:5px}
+.opt.on{background:var(--acc);border-color:var(--acc);color:#fff}.opt.on kbd{color:#fff}.opt[data-v=exact].on{background:var(--yes);border-color:var(--yes)}.opt[data-v=ok].on{background:var(--ok);border-color:var(--ok)}.opt[data-v=no].on{background:var(--no);border-color:var(--no)}.opt[data-v=review].on{background:var(--rev);border-color:var(--rev)}
+textarea{width:100%;font:inherit;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:56px}
+nav{display:flex;gap:8px;justify-content:space-between;margin:14px 0 40px}.nav{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:6px}.prim{background:var(--acc);color:#fff;border-color:var(--acc)}
+#done{display:none;color:var(--yes);font-weight:600}table{border-collapse:collapse;font-size:14px;margin:8px 0}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+</style></head><body>
+<header><b>Разметка __SET__</b><span id="prog"></span><span id="done">Все пары размечены</span><span style="flex:1"></span><button class="nav prim" id="dl">Скачать ответы</button></header>
+<div class="main">
+<details class="rule" open><summary>Правило Идеи А (свернуть)</summary>
+<p>Учитель только что объяснил тему <b>задачи A</b> и ищет задачи на дом. Ученик знает всё до семестра задачи A. Вопрос: <b>подходит ли задача B после задачи A</b>? Только в этом направлении.</p>
+<p><b>Вторая задача закрепляет то же центральное умение. Дополнительные действия — уже освоенный фон и не становятся новым существенным умением.</b></p>
+<table><tr><th>Вердикт</th><th>Когда</th></tr>
+<tr><td><b>Точно</b></td><td>То же центральное умение, можно дать как прямое закрепление</td></tr>
+<tr><td><b>Допустимо</b></td><td>Подходит, но близость ниже: то же понятие темы, другое его свойство или другое вычисление</td></tr>
+<tr><td><b>Нет</b></td><td>Другая тема или намерение; общий только сюжет, вид формулы или случайный шаг; главной работой становится другое умение</td></tr>
+<tr><td><b>Разбор</b></td><td>Не можете решить или задача сломана (нет рисунка, нет условия). Напишите почему</td></tr></table>
+<p>Числовая копия не значит «нет»: оцените по умению и отметьте вид связи. Другой сюжет и другой приём при том же принципе не мешают сходству. Клавиши: <b>1–4</b> вердикт, <b>←</b> <b>→</b> переход.</p>
+</details>
+<div id="card"></div>
+<nav><button class="nav" id="prev">← Назад</button><button class="nav prim" id="next">Дальше →</button></nav>
+</div>
+<script>
+const SET="__SET__",DATA=__DATA__,KEY="idea_a_"+SET;
+let A={};try{A=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let i=0;try{i=Math.min(+localStorage.getItem(KEY+"_i")||0,DATA.length-1)}catch(e){}
+const V=[["exact","Точно"],["ok","Допустимо"],["no","Нет"],["review","Разбор"]],
+R=[["copy","Числовая копия"],["story","Другой сюжет"],["apply","Другое применение"]],
+D=[["easier","Проще"],["same","Так же"],["slight","Немного сложнее"],["much","Намного сложнее"]];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A));localStorage.setItem(KEY+"_i",i)}catch(e){}prog()}
+function prog(){const n=DATA.filter(d=>A[d.pid]&&A[d.pid].verdict).length;document.getElementById("prog").textContent="Пара "+(i+1)+" из "+DATA.length+" · размечено "+n;document.getElementById("done").style.display=n==DATA.length?"inline":"none"}
+function esc(s){const e=document.createElement("div");e.textContent=s;return e.innerHTML}
+function side(t,s){return `<div class="side"><h3>${t}</h3><div class="meta">${esc(s.sem)} · ${esc(s.unit)}</div><img alt="Изображение задачи" src="data:image/webp;base64,${s.img}"><div class="ru">${esc(s.ru)}</div></div>`}
+function opts(list,field,cur,keys){return list.map((o,k)=>`<button class="opt ${cur==o[0]?"on":""}" data-f="${field}" data-v="${o[0]}">${keys?`<kbd>${k+1}</kbd>`:""}${o[1]}</button>`).join("")}
+function render(){const d=DATA[i],a=A[d.pid]||{},yes=a.verdict=="exact"||a.verdict=="ok";
+document.getElementById("card").innerHTML=`<div class="grid">${side("Задача A: решена на уроке",d.q)}${side("Задача B: кандидат на дом",d.c)}</div>
+<div class="ctl"><div class="row"><span class="l">Вердикт (${esc(d.pid)})</span>${opts(V,"verdict",a.verdict,1)}</div>
+<div class="row" style="${yes?"":"display:none"}"><span class="l">Что изменилось</span>${opts(R,"relation",a.relation)}</div>
+<div class="row" style="${yes?"":"display:none"}"><span class="l">Сложность B</span>${opts(D,"difficulty",a.difficulty)}</div>
+<textarea id="cm" placeholder="Необязательно: какое умение, почему такой вердикт, что непонятно">${esc(a.comment||"")}</textarea></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{set(b.dataset.f,b.dataset.v)});
+document.getElementById("cm").oninput=e=>{(A[d.pid]=A[d.pid]||{}).comment=e.target.value;save()};prog();window.scrollTo(0,0)}
+function set(f,v){const d=DATA[i],a=A[d.pid]=A[d.pid]||{};a[f]=v;if(f=="verdict"&&v!="exact"&&v!="ok"){delete a.relation;delete a.difficulty}save();render()}
+function go(n){i=Math.max(0,Math.min(DATA.length-1,i+n));save();render()}
+document.getElementById("prev").onclick=()=>go(-1);document.getElementById("next").onclick=()=>go(1);
+document.addEventListener("keydown",e=>{if(e.target.tagName=="TEXTAREA")return;if("1234".includes(e.key))set("verdict",V[+e.key-1][0]);if(e.key=="ArrowRight")go(1);if(e.key=="ArrowLeft")go(-1)});
+document.getElementById("dl").onclick=()=>{const o={set:SET,answers:DATA.map(d=>({pid:d.pid,relation:"none",difficulty:"none",comment:"",...(A[d.pid]||{})}))};const u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));const l=document.createElement("a");l.href=u;l.download="idea_a_"+SET+"_answers.json";l.click();URL.revokeObjectURL(u)};
+render();
+</script></body></html>

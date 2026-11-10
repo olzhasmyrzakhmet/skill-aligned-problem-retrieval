@@ -1,0 +1,9 @@
+{
+  "mode": "prepared",
+  "launch_real_authorized": false,
+  "dataset_path": null,
+  "embeddings_path": null,
+  "steps": 100,
+  "dimension": 64,
+  "learning_rate": 0.05
+}

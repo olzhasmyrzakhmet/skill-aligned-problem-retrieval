@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homework Finder</title>
+<style>
+:root{--bg:#f5f5f1;--card:#fff;--ink:#1c2024;--mute:#5d646c;--line:#d8dad5;--acc:#1e5fa8;--yes:#17693b;--ok:#6b6a12;--soft:#eef1ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--card:#1f2327;--ink:#e8eaec;--mute:#a3aab1;--line:#373c42;--acc:#7fb4ec;--yes:#62c98c;--ok:#d3d066;--soft:#262b30}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:19px;margin:0}.sub{color:var(--mute);font-size:14px}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:40px}button{cursor:pointer}
+.main{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}@media (max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}.sticky{align-self:start;position:sticky;top:12px}@media (max-width:820px){.sticky{position:static}}
+h2{font-size:15px;margin:0 0 8px}.meta{color:var(--mute);font-size:13px;margin-bottom:8px}img{max-width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:4px}
+.stem{background:var(--soft);border-radius:6px;padding:8px 10px;font-size:14px;margin-bottom:8px;overflow-wrap:anywhere}.stem b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.skill{margin-top:10px;font-size:14px;overflow-wrap:anywhere}.skill b{display:block;font-size:12px;color:var(--mute)}
+.res{border-top:1px solid var(--line);padding:14px 0}.res:first-of-type{border-top:0;padding-top:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--mute)}.tag.exact{color:#fff;background:var(--yes);border-color:var(--yes)}.tag.ok{color:#fff;background:var(--ok);border-color:var(--ok)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.exact,:root:not([data-theme="light"]) .tag.ok{color:#111}}
+.why{font-size:14px;margin-top:8px;overflow-wrap:anywhere}.why b{font-size:12px;color:var(--mute);display:block}.none{color:var(--mute);padding:20px 0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:13px}
+</style></head><body>
+<header><div><h1>Homework Finder</h1><div class="sub">Pick a problem you just taught. Get problems that consolidate the same skill.</div></div><span style="flex:1"></span>
+<label>Show <select id="show"><option value="all">Very close and related</option><option value="exact">Very close only</option></select></label><label>Semester <select id="sem"></select></label><label>Problem <select id="q"></select></label><button id="prev" aria-label="Previous problem">←</button><button id="next" aria-label="Next problem">→</button></header>
+<div class="main"><section class="panel sticky" id="left"></section><section class="panel" id="right"></section></div>
+<footer>__NOTE__</footer>
+<script>
+const D=__DATA__;
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const V={exact:"Very close",ok:"Related"},R={copy:"Same plan, new numbers",story:"Same plan, new story",apply:"Same principle, new application"},L={easier:"Easier",same:"Same level",slight:"Slightly harder",much:"Much harder"};
+function pic(s){const i=el("img");i.alt="Problem image";i.loading="lazy";i.src="data:image/webp;base64,"+s;return i}
+function stem(t){if(!t)return null;const d=el("div","stem");d.appendChild(el("b",null,"Shared instruction printed on the page"));d.appendChild(document.createTextNode(t));return d}
+let list=[],cur=0;
+const shown=q=>$("show").value=="exact"?q.r.filter(r=>r.v=="exact"):q.r;
+function fill(){const s=$("sem").value;list=D.q.map((x,k)=>k).filter(k=>!s||D.q[k].sem==s);const q=$("q");q.innerHTML="";list.forEach((k,n)=>{const o=el("option",null,(n+1)+". "+D.q[k].unit+" · "+shown(D.q[k]).length+" found");o.value=k;q.appendChild(o)});cur=0;show()}
+function show(){const q=D.q[list[cur]];$("q").selectedIndex=cur;const a=$("left"),b=$("right");a.innerHTML="";b.innerHTML="";
+a.appendChild(el("h2",null,"Problem taught in class"));a.appendChild(el("div","meta",q.sem+" · "+q.unit));const st=stem(q.stem);if(st)a.appendChild(st);a.appendChild(pic(q.img));
+if(q.skill){const d=el("div","skill");d.appendChild(el("b",null,"Central skill (Korean)"));d.appendChild(document.createTextNode(q.skill));a.appendChild(d)}
+const rs=shown(q);b.appendChild(el("h2",null,"Homework candidates"));
+if(!rs.length){b.appendChild(el("div","none","No suitable problem in this bank. The system shows nothing rather than a weak match."));return}
+rs.forEach(r=>{const d=el("div","res"),t=el("div","tags");t.appendChild(el("span","tag "+r.v,V[r.v]));if(R[r.rel])t.appendChild(el("span","tag",R[r.rel]));if(L[r.d])t.appendChild(el("span","tag",L[r.d]));t.appendChild(el("span","tag",r.sem));d.appendChild(t);const s=stem(r.stem);if(s)d.appendChild(s);d.appendChild(pic(r.img));if(r.why&&r.why!="-"){const w=el("div","why");w.appendChild(el("b",null,"Why it fits (Korean)"));w.appendChild(document.createTextNode(r.why));d.appendChild(w)}b.appendChild(d)});window.scrollTo(0,0)}
+const sem=$("sem");[["","All"]].concat(D.sems.map(s=>[s,s])).forEach(([v,t])=>{const o=el("option",null,t);o.value=v;sem.appendChild(o)});
+$("show").value=D.show||"all";sem.onchange=fill;$("show").onchange=()=>{const k=list[cur];fill();const n=list.indexOf(k);if(n>=0){cur=n;show()}};$("q").onchange=e=>{cur=e.target.selectedIndex;show()};$("prev").onclick=()=>{cur=(cur-1+list.length)%list.length;show()};$("next").onclick=()=>{cur=(cur+1)%list.length;show()};fill();
+</script></body></html>

@@ -1,0 +1,12 @@
+[project]
+name = "spr"
+version = "0.1.0"
+description = "Skill-aligned similar-problem retrieval for school mathematics"
+requires-python = ">=3.12"
+dependencies = [
+    "pymysql==1.2.3",
+    "polars==2.1.0",
+    "duckdb==2.0.0",
+    "python-dotenv==1.2.4",
+    "boto3==1.43.122",
+]

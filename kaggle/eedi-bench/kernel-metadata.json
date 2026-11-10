@@ -1,0 +1,13 @@
+{
+ "id": "KAGGLE_USER/eedi-bench",
+ "title": "eedi-bench",
+ "code_file": "eedi_bench_kernel.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "competition_sources": [
+  "eedi-mining-misconceptions-in-mathematics"
+ ]
+}

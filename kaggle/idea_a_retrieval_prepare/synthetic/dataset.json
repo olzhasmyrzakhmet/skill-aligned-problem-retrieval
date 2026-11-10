@@ -1,0 +1,489 @@
+{
+  "schema": "idea_a_retrieval_dataset_v1",
+  "synthetic": true,
+  "validation": {
+    "labeler_id": "SYNTHETIC_ONLY",
+    "rubric_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "report_path": "C:\\Users\\admin\\spr\\data\\bank\\idea_a_training_synthetic\\synthetic_validation.json",
+    "report_sha256": "43680d71a24ef330a55783cd09ecddf264663e2f02ffd0989c044585519340dc",
+    "user_acceptance_ref": "SYNTHETIC FIXTURE — no real user acceptance",
+    "report": {
+      "passed": true,
+      "user_accepted": true,
+      "labeler_id": "SYNTHETIC_ONLY",
+      "rubric_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "report_bytes": "{\r\n  \"passed\": true,\r\n  \"user_accepted\": true,\r\n  \"labeler_id\": \"SYNTHETIC_ONLY\",\r\n  \"rubric_sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\r\n  \"prompt_sha256\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\r\n}"
+  },
+  "items": {
+    "synthetic-0-0": {
+      "text": "SYNTHETIC problem 2x + 3 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-0-0"
+    },
+    "synthetic-0-1": {
+      "text": "SYNTHETIC problem 2x + 4 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-0-1"
+    },
+    "synthetic-0-2": {
+      "text": "SYNTHETIC problem 2x + 5 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-0-2"
+    },
+    "synthetic-0-3": {
+      "text": "SYNTHETIC problem 2x + 6 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-0-3"
+    },
+    "synthetic-0-4": {
+      "text": "SYNTHETIC problem 2x + 7 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-0-4"
+    },
+    "synthetic-1-0": {
+      "text": "SYNTHETIC problem 3x + 3 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-1-0"
+    },
+    "synthetic-1-1": {
+      "text": "SYNTHETIC problem 3x + 4 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-1-1"
+    },
+    "synthetic-1-2": {
+      "text": "SYNTHETIC problem 3x + 5 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-1-2"
+    },
+    "synthetic-1-3": {
+      "text": "SYNTHETIC problem 3x + 6 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-1-3"
+    },
+    "synthetic-1-4": {
+      "text": "SYNTHETIC problem 3x + 7 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-1-4"
+    },
+    "synthetic-2-0": {
+      "text": "SYNTHETIC problem 4x + 3 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-2-0"
+    },
+    "synthetic-2-1": {
+      "text": "SYNTHETIC problem 4x + 4 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-2-1"
+    },
+    "synthetic-2-2": {
+      "text": "SYNTHETIC problem 4x + 5 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-2-2"
+    },
+    "synthetic-2-3": {
+      "text": "SYNTHETIC problem 4x + 6 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-2-3"
+    },
+    "synthetic-2-4": {
+      "text": "SYNTHETIC problem 4x + 7 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-2-4"
+    },
+    "synthetic-3-0": {
+      "text": "SYNTHETIC problem 5x + 3 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-3-0"
+    },
+    "synthetic-3-1": {
+      "text": "SYNTHETIC problem 5x + 4 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-3-1"
+    },
+    "synthetic-3-2": {
+      "text": "SYNTHETIC problem 5x + 5 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-3-2"
+    },
+    "synthetic-3-3": {
+      "text": "SYNTHETIC problem 5x + 6 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-3-3"
+    },
+    "synthetic-3-4": {
+      "text": "SYNTHETIC problem 5x + 7 = 11\n[FIGURE]\nSYNTHETIC figure",
+      "source_fields": [
+        "ocr_text",
+        "figure_description"
+      ],
+      "provenance": {},
+      "family": "dup:synthetic-family-3-4"
+    }
+  },
+  "pairs": [
+    {
+      "qid": "synthetic-0-0",
+      "cid": "synthetic-0-1",
+      "verdict": "точно",
+      "relation": "числовая копия",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": null,
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-0-0",
+      "cid": "synthetic-0-2",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "cross_topic_shared_tool",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-0-0",
+      "cid": "synthetic-0-3",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_surface_different_calculation",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-0-0",
+      "cid": "synthetic-0-4",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_topic_different_central_skill",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-1-0",
+      "cid": "synthetic-1-1",
+      "verdict": "точно",
+      "relation": "числовая копия",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": null,
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-1-0",
+      "cid": "synthetic-1-2",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "cross_topic_shared_tool",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-1-0",
+      "cid": "synthetic-1-3",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_surface_different_calculation",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-1-0",
+      "cid": "synthetic-1-4",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_topic_different_central_skill",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-2-0",
+      "cid": "synthetic-2-1",
+      "verdict": "точно",
+      "relation": "числовая копия",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": null,
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-2-0",
+      "cid": "synthetic-2-2",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "cross_topic_shared_tool",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-2-0",
+      "cid": "synthetic-2-3",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_surface_different_calculation",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-2-0",
+      "cid": "synthetic-2-4",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_topic_different_central_skill",
+      "approved": true,
+      "split": "train"
+    },
+    {
+      "qid": "synthetic-3-0",
+      "cid": "synthetic-3-1",
+      "verdict": "точно",
+      "relation": "числовая копия",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": null,
+      "approved": true,
+      "split": "dev"
+    },
+    {
+      "qid": "synthetic-3-0",
+      "cid": "synthetic-3-2",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "cross_topic_shared_tool",
+      "approved": true,
+      "split": "dev"
+    },
+    {
+      "qid": "synthetic-3-0",
+      "cid": "synthetic-3-3",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_surface_different_calculation",
+      "approved": true,
+      "split": "dev"
+    },
+    {
+      "qid": "synthetic-3-0",
+      "cid": "synthetic-3-4",
+      "verdict": "нет",
+      "relation": "другое применение",
+      "skill": "SYNTHETIC central skill",
+      "difficulty": "так же",
+      "negative_reason_bucket": "same_topic_different_central_skill",
+      "approved": true,
+      "split": "dev"
+    }
+  ],
+  "triplets": [
+    {
+      "qid": "synthetic-0-0",
+      "positive_id": "synthetic-0-1",
+      "negative_id": "synthetic-0-2",
+      "split": "train",
+      "negative_reason_bucket": "cross_topic_shared_tool"
+    },
+    {
+      "qid": "synthetic-0-0",
+      "positive_id": "synthetic-0-1",
+      "negative_id": "synthetic-0-3",
+      "split": "train",
+      "negative_reason_bucket": "same_surface_different_calculation"
+    },
+    {
+      "qid": "synthetic-0-0",
+      "positive_id": "synthetic-0-1",
+      "negative_id": "synthetic-0-4",
+      "split": "train",
+      "negative_reason_bucket": "same_topic_different_central_skill"
+    },
+    {
+      "qid": "synthetic-1-0",
+      "positive_id": "synthetic-1-1",
+      "negative_id": "synthetic-1-2",
+      "split": "train",
+      "negative_reason_bucket": "cross_topic_shared_tool"
+    },
+    {
+      "qid": "synthetic-1-0",
+      "positive_id": "synthetic-1-1",
+      "negative_id": "synthetic-1-3",
+      "split": "train",
+      "negative_reason_bucket": "same_surface_different_calculation"
+    },
+    {
+      "qid": "synthetic-1-0",
+      "positive_id": "synthetic-1-1",
+      "negative_id": "synthetic-1-4",
+      "split": "train",
+      "negative_reason_bucket": "same_topic_different_central_skill"
+    },
+    {
+      "qid": "synthetic-2-0",
+      "positive_id": "synthetic-2-1",
+      "negative_id": "synthetic-2-2",
+      "split": "train",
+      "negative_reason_bucket": "cross_topic_shared_tool"
+    },
+    {
+      "qid": "synthetic-2-0",
+      "positive_id": "synthetic-2-1",
+      "negative_id": "synthetic-2-3",
+      "split": "train",
+      "negative_reason_bucket": "same_surface_different_calculation"
+    },
+    {
+      "qid": "synthetic-2-0",
+      "positive_id": "synthetic-2-1",
+      "negative_id": "synthetic-2-4",
+      "split": "train",
+      "negative_reason_bucket": "same_topic_different_central_skill"
+    },
+    {
+      "qid": "synthetic-3-0",
+      "positive_id": "synthetic-3-1",
+      "negative_id": "synthetic-3-2",
+      "split": "dev",
+      "negative_reason_bucket": "cross_topic_shared_tool"
+    },
+    {
+      "qid": "synthetic-3-0",
+      "positive_id": "synthetic-3-1",
+      "negative_id": "synthetic-3-3",
+      "split": "dev",
+      "negative_reason_bucket": "same_surface_different_calculation"
+    },
+    {
+      "qid": "synthetic-3-0",
+      "positive_id": "synthetic-3-1",
+      "negative_id": "synthetic-3-4",
+      "split": "dev",
+      "negative_reason_bucket": "same_topic_different_central_skill"
+    }
+  ],
+  "excluded_ids": [],
+  "report": {
+    "status": "prepared_not_launched",
+    "real_training_launched": false,
+    "pairs": 16,
+    "triplets": 12,
+    "label_connected_components": 4,
+    "exclusion_counts": {},
+    "negative_buckets": {
+      "cross_topic_shared_tool": 4,
+      "same_surface_different_calculation": 4,
+      "same_topic_different_central_skill": 4
+    },
+    "missing_negative_buckets_by_split": {
+      "train": [],
+      "dev": []
+    },
+    "split_pairs": {
+      "train": 12,
+      "dev": 4
+    },
+    "numeric_copy_positives": 4
+  }
+}

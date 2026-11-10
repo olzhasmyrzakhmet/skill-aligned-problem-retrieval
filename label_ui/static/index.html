@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>label</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#fafafa;color:#111}
+header{padding:8px 16px;background:#222;color:#fff;display:flex;gap:16px}
+main{display:flex;gap:16px;padding:16px}
+.col{flex:1;background:#fff;border:1px solid #ddd;padding:12px;overflow:auto;max-height:80vh}
+img{max-width:100%}pre{white-space:pre-wrap;font-size:15px}
+.ans{background:#ffe9a8;padding:4px 8px;display:inline-block}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}.col{background:#1b1b1b;border-color:#333}}
+</style></head><body>
+<header><b id="kind"></b><span id="pos"></span><span id="keys"></span><span>u = undo</span></header>
+<main><div class="col"><div id="left"></div></div><div class="col"><div id="right"></div></div></main>
+<script>
+const session = "s" + Date.now();
+let tasks = [], i = 0, grades = "", t0 = Date.now();
+const post = (p, b) => fetch(p, {method: "POST", body: JSON.stringify(b)});
+function esc(s){return (s||"").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function show(){
+  while (i < tasks.length && tasks[i].done) i++;
+  document.getElementById("pos").textContent = `${Math.min(i+1, tasks.length)} / ${tasks.length}`;
+  if (i >= tasks.length) { document.getElementById("left").textContent = "done"; document.getElementById("right").textContent = ""; return; }
+  const t = tasks[i]; t0 = Date.now();
+  document.getElementById("left").innerHTML = `<img src="/crop/${t.qid}.webp"><p>번호 ${esc(t.number)}</p>`;
+  document.getElementById("right").innerHTML = `<p class="ans">정답 ${esc(t.answer)}</p><pre>${esc(t.block_text)}</pre>`;
+}
+async function load(){
+  const r = await (await fetch("/api/tasks")).json();
+  tasks = r.tasks; grades = r.grades;
+  document.getElementById("kind").textContent = r.kind;
+  document.getElementById("keys").textContent = "keys: " + grades.split("").join(" ");
+  show();
+}
+document.addEventListener("keydown", async e => {
+  if (e.key === "u") { await post("/api/undo", {session}); i = Math.max(0, i-1); tasks[i].done = false; show(); return; }
+  if (grades.includes(e.key) && i < tasks.length) {
+    await post("/api/judge", {qid: tasks[i].qid, cid: tasks[i].cid, grade: e.key, sec: (Date.now()-t0)/1000, session});
+    tasks[i].done = true; i++; show();
+  }
+});
+load();
+</script></body></html>
